@@ -14,377 +14,481 @@
 
   <style>
     :root {
-      --bg: #101010;
-      --panel: #191919;
-      --panel2: #202020;
-      --text: #f5f3ef;
-      --muted: #a5a29c;
-      --gold: #c8a96b;
-      --line: rgba(255,255,255,.12);
-      --width: 1180px;
+      --bg:#101010;
+      --panel:#191919;
+      --panel2:#202020;
+      --text:#f5f3ef;
+      --muted:#a5a29c;
+      --gold:#c8a96b;
+      --line:rgba(255,255,255,.12);
+      --width:1180px;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "DM Sans", sans-serif;
-      line-height: 1.65;
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:"DM Sans",sans-serif;
+      line-height:1.65;
     }
-    img { display: block; width: 100%; object-fit: cover; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .container { width: min(var(--width), 90%); margin: auto; }
+    img { display:block; width:100%; object-fit:cover; }
+    a { color:inherit; text-decoration:none; }
+    button,input,select,textarea { font:inherit; }
+    .container { width:min(var(--width),90%); margin:auto; }
     .eyebrow {
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: .19em;
-      font-size: .72rem;
-      font-weight: 700;
+      color:var(--gold);
+      text-transform:uppercase;
+      letter-spacing:.19em;
+      font-size:.72rem;
+      font-weight:700;
     }
-    h1, h2, h3, .brand { font-family: "Manrope", sans-serif; }
-    h1, h2, h3, p { margin-top: 0; }
+    h1,h2,h3,.brand { font-family:"Manrope",sans-serif; }
+    h1,h2,h3,p { margin-top:0; }
     h2 {
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      line-height: 1.15;
-      letter-spacing: -.045em;
+      font-size:clamp(2rem,4vw,3.2rem);
+      line-height:1.15;
+      letter-spacing:-.045em;
     }
-    .section { padding: 100px 0; }
-    .section-heading { max-width: 680px; margin-bottom: 42px; }
-    .section-heading p { color: var(--muted); }
-    .gold { color: var(--gold); }
+    .section { padding:100px 0; }
+    .section-heading { max-width:680px; margin-bottom:42px; }
+    .section-heading p { color:var(--muted); }
+    .gold { color:var(--gold); }
 
     .topbar {
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font-size: .76rem;
-      padding: 9px 0;
+      border-bottom:1px solid var(--line);
+      color:var(--muted);
+      font-size:.76rem;
+      padding:9px 0;
     }
     .topbar .container {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
+      display:flex;
+      justify-content:space-between;
+      gap:15px;
     }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(16,16,16,.94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(16,16,16,.94);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
     }
     .nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
+      min-height:76px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:25px;
     }
     .brand {
-      font-size: 1.12rem;
-      font-weight: 800;
-      letter-spacing: .06em;
-      white-space: nowrap;
+      font-size:1.12rem;
+      font-weight:800;
+      letter-spacing:.06em;
+      white-space:nowrap;
     }
-    .brand span { color: var(--gold); }
+    .brand span { color:var(--gold); }
     .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      font-size: .85rem;
-      color: #d0cdc7;
+      display:flex;
+      align-items:center;
+      gap:25px;
+      font-size:.85rem;
+      color:#d0cdc7;
     }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-cta, .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 21px;
-      background: var(--gold);
-      color: #15120d;
-      font-size: .83rem;
-      font-weight: 800;
-      border: 1px solid var(--gold);
-      transition: .2s ease;
+    .nav-links a:hover { color:var(--gold); }
+
+    .nav-cta,.btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:13px 21px;
+      background:var(--gold);
+      color:#15120d;
+      font-size:.83rem;
+      font-weight:800;
+      border:1px solid var(--gold);
+      transition:.2s ease;
+      cursor:pointer;
     }
-    .nav-cta:hover, .btn:hover {
-      background: #e0c58e;
-      transform: translateY(-2px);
+    .nav-cta:hover,.btn:hover {
+      background:#e0c58e;
+      transform:translateY(-2px);
     }
     .btn-outline {
-      color: white;
-      background: transparent;
-      border-color: rgba(255,255,255,.4);
+      color:white;
+      background:transparent;
+      border-color:rgba(255,255,255,.4);
     }
-    .btn-outline:hover { color: #15120d; background: white; border-color: white; }
+    .btn-outline:hover {
+      color:#15120d;
+      background:white;
+      border-color:white;
+    }
     .menu-toggle {
-      display: none;
-      border: 1px solid var(--line);
-      color: white;
-      background: transparent;
-      padding: 8px 12px;
-      cursor: pointer;
+      display:none;
+      border:1px solid var(--line);
+      color:white;
+      background:transparent;
+      padding:8px 12px;
+      cursor:pointer;
     }
 
     .hero {
-      min-height: 660px;
-      display: flex;
-      align-items: center;
-      position: relative;
+      min-height:660px;
+      display:flex;
+      align-items:center;
       background:
-        linear-gradient(90deg, rgba(8,8,8,.94), rgba(8,8,8,.66) 48%, rgba(8,8,8,.15)),
+        linear-gradient(90deg,rgba(8,8,8,.94),rgba(8,8,8,.66) 48%,rgba(8,8,8,.15)),
         url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85") center/cover;
     }
-    .hero-content { max-width: 720px; padding: 110px 0; }
+    .hero-content { max-width:720px; padding:110px 0; }
     .hero h1 {
-      font-size: clamp(3rem, 7vw, 5.9rem);
-      line-height: 1.02;
-      letter-spacing: -.065em;
-      margin: 22px 0;
+      font-size:clamp(3rem,7vw,5.9rem);
+      line-height:1.02;
+      letter-spacing:-.065em;
+      margin:22px 0;
     }
     .hero p {
-      color: #d0cec9;
-      font-size: 1.05rem;
-      max-width: 550px;
-      margin-bottom: 30px;
+      color:#d0cec9;
+      font-size:1.05rem;
+      max-width:550px;
+      margin-bottom:30px;
     }
-    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
+    .hero-actions { display:flex; gap:13px; flex-wrap:wrap; }
     .hero-note {
-      margin-top: 48px;
-      color: #c4c0b8;
-      font-size: .75rem;
-      letter-spacing: .08em;
+      margin-top:48px;
+      color:#c4c0b8;
+      font-size:.75rem;
+      letter-spacing:.08em;
     }
 
     .trust-strip {
-      background: #191919;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+      background:#191919;
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
     }
     .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
     }
     .trust-item {
-      padding: 25px 15px;
-      text-align: center;
-      border-right: 1px solid var(--line);
+      padding:25px 15px;
+      text-align:center;
+      border-right:1px solid var(--line);
     }
-    .trust-item:last-child { border: 0; }
-    .trust-item strong { display: block; font-family: Manrope; font-size: .95rem; }
-    .trust-item span { color: var(--muted); font-size: .75rem; }
+    .trust-item:last-child { border:0; }
+    .trust-item strong {
+      display:block;
+      font-family:Manrope;
+      font-size:.95rem;
+    }
+    .trust-item span { color:var(--muted); font-size:.75rem; }
 
     .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 17px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:17px;
     }
     .service-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      overflow: hidden;
-      transition: .25s ease;
+      background:var(--panel);
+      border:1px solid var(--line);
+      overflow:hidden;
+      transition:.25s ease;
     }
     .service-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(200,169,107,.7);
+      transform:translateY(-5px);
+      border-color:rgba(200,169,107,.7);
     }
-    .service-card img { height: 205px; }
-    .service-body { padding: 23px; }
-    .service-body h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .service-body p { color: var(--muted); font-size: .88rem; margin-bottom: 16px; }
-    .service-link { color: var(--gold); font-size: .8rem; font-weight: 700; }
+    .service-card img { height:205px; }
+    .service-body { padding:23px; }
+    .service-body h3 { font-size:1.15rem; margin-bottom:8px; }
+    .service-body p {
+      color:var(--muted);
+      font-size:.88rem;
+      margin-bottom:16px;
+    }
+    .service-link {
+      color:var(--gold);
+      font-size:.8rem;
+      font-weight:700;
+    }
 
-    .feature {
-      background: #191919;
-    }
+    .feature { background:#191919; }
     .feature-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 65px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      gap:65px;
     }
-    .feature-image img { height: 510px; }
-    .feature-copy p { color: var(--muted); }
+    .feature-image img { height:510px; }
+    .feature-copy p { color:var(--muted); }
     .feature-list {
-      list-style: none;
-      padding: 0;
-      margin: 25px 0 30px;
+      list-style:none;
+      padding:0;
+      margin:25px 0 30px;
     }
     .feature-list li {
-      border-bottom: 1px solid var(--line);
-      padding: 12px 0;
-      font-size: .9rem;
+      border-bottom:1px solid var(--line);
+      padding:12px 0;
+      font-size:.9rem;
     }
     .feature-list li::before {
-      content: "✦";
-      color: var(--gold);
-      margin-right: 12px;
+      content:"✦";
+      color:var(--gold);
+      margin-right:12px;
     }
 
     .gallery-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr;
-      grid-template-rows: 220px 220px;
-      gap: 12px;
+      display:grid;
+      grid-template-columns:1.2fr 1fr 1fr;
+      grid-template-rows:220px 220px;
+      gap:12px;
     }
-    .gallery-grid img { height: 100%; }
-    .gallery-grid .tall { grid-row: span 2; }
-    .gallery-grid .wide { grid-column: span 2; }
+    .gallery-grid img { height:100%; }
+    .gallery-grid .tall { grid-row:span 2; }
+    .gallery-grid .wide { grid-column:span 2; }
 
     .process-grid {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: 20px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:20px;
     }
     .process-card {
-      padding: 25px;
-      background: var(--panel);
-      border: 1px solid var(--line);
+      padding:25px;
+      background:var(--panel);
+      border:1px solid var(--line);
     }
     .process-number {
-      font-family: Manrope;
-      font-size: 2.1rem;
-      color: var(--gold);
-      font-weight: 800;
+      font-family:Manrope;
+      font-size:2.1rem;
+      color:var(--gold);
+      font-weight:800;
     }
-    .process-card p { color: var(--muted); font-size: .86rem; }
+    .process-card p { color:var(--muted); font-size:.86rem; }
 
     .review-panel {
-      padding: 40px;
-      border: 1px solid var(--line);
-      background: var(--panel);
-      text-align: center;
+      padding:40px;
+      border:1px solid var(--line);
+      background:var(--panel);
+      text-align:center;
     }
-    .review-panel p { color: var(--muted); }
-    .review-note { font-size: .78rem; color: var(--gold); }
+    .review-panel p { color:var(--muted); }
+    .review-note { font-size:.78rem; color:var(--gold); }
 
-    .faq-list { max-width: 850px; }
+    .faq-list { max-width:850px; }
     details {
-      border-bottom: 1px solid var(--line);
-      padding: 20px 0;
+      border-bottom:1px solid var(--line);
+      padding:20px 0;
     }
     summary {
-      cursor: pointer;
-      font-weight: 700;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
+      cursor:pointer;
+      font-weight:700;
+      list-style:none;
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
     }
-    summary::after { content: "+"; color: var(--gold); font-size: 1.2rem; }
-    details[open] summary::after { content: "−"; }
-    details p { color: var(--muted); margin: 15px 0 0; }
+    summary::after { content:"+"; color:var(--gold); font-size:1.2rem; }
+    details[open] summary::after { content:"−"; }
+    details p { color:var(--muted); margin:15px 0 0; }
 
     .contact {
-      background: linear-gradient(120deg, #25221b, #151515 65%);
-      border-top: 1px solid var(--line);
+      background:linear-gradient(120deg,#25221b,#151515 65%);
+      border-top:1px solid var(--line);
     }
     .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
+      display:grid;
+      grid-template-columns:.85fr 1.15fr;
+      gap:45px;
+      align-items:start;
     }
-    .contact p { color: var(--muted); }
+    .contact p { color:var(--muted); }
     .contact-box {
-      border: 1px solid var(--line);
-      padding: 30px;
-      background: rgba(0,0,0,.2);
+      border:1px solid var(--line);
+      padding:30px;
+      background:rgba(0,0,0,.2);
     }
     .contact-row {
-      padding: 13px 0;
-      border-bottom: 1px solid var(--line);
+      padding:13px 0;
+      border-bottom:1px solid var(--line);
     }
-    .contact-row:last-child { border: 0; }
+    .contact-row:last-child { border:0; }
     .contact-row span {
-      display: block;
-      color: var(--muted);
-      font-size: .76rem;
+      display:block;
+      color:var(--muted);
+      font-size:.76rem;
     }
-    .contact-row strong { font-size: .95rem; }
+    .contact-row strong { font-size:.95rem; }
+
+    /* BUILT-IN ENQUIRY FORM */
+    .enquiry-form {
+      background:var(--panel);
+      border:1px solid rgba(200,169,107,.35);
+      padding:30px;
+    }
+    .enquiry-form h3 {
+      font-size:1.45rem;
+      margin-bottom:8px;
+    }
+    .form-intro {
+      color:var(--muted);
+      font-size:.88rem;
+      margin-bottom:25px;
+    }
+    .form-group { margin-bottom:17px; }
+    .form-group label {
+      display:block;
+      font-size:.82rem;
+      font-weight:700;
+      margin-bottom:7px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      display:block;
+      width:100%;
+      padding:13px 14px;
+      background:#101010;
+      color:var(--text);
+      border:1px solid var(--line);
+      border-radius:0;
+      outline:none;
+      font-size:.9rem;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color:var(--gold);
+    }
+    .form-group textarea {
+      min-height:115px;
+      resize:vertical;
+    }
+    .form-group select option { background:#191919; }
+    .required { color:var(--gold); }
+    .form-submit {
+      width:100%;
+      min-height:49px;
+      border:0;
+    }
+    .form-submit:disabled {
+      opacity:.6;
+      cursor:wait;
+      transform:none;
+    }
+    .form-status {
+      display:none;
+      padding:14px;
+      margin-top:17px;
+      font-size:.87rem;
+      border:1px solid var(--line);
+    }
+    .form-status.visible { display:block; }
+    .form-status.success {
+      color:#b9e8c7;
+      border-color:rgba(90,190,120,.45);
+      background:rgba(40,130,70,.12);
+    }
+    .form-status.error {
+      color:#ffb8b8;
+      border-color:rgba(230,90,90,.45);
+      background:rgba(150,40,40,.12);
+    }
+    .privacy-note {
+      font-size:.72rem;
+      color:var(--muted);
+      margin:15px 0 0;
+    }
+    .hidden-frame {
+      position:absolute;
+      width:1px;
+      height:1px;
+      border:0;
+      opacity:0;
+      pointer-events:none;
+    }
 
     footer {
-      padding: 35px 0;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: .8rem;
+      padding:35px 0;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:.8rem;
     }
     .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
     }
-    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links { display:flex; gap:18px; flex-wrap:wrap; }
 
     .float-enquiry {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 30;
-      padding: 14px 19px;
-      border-radius: 40px;
-      background: var(--gold);
-      color: #15120d;
-      font-size: .82rem;
-      font-weight: 800;
-      box-shadow: 0 8px 30px rgba(0,0,0,.4);
+      position:fixed;
+      right:22px;
+      bottom:22px;
+      z-index:30;
+      padding:14px 19px;
+      border-radius:40px;
+      background:var(--gold);
+      color:#15120d;
+      font-size:.82rem;
+      font-weight:800;
+      box-shadow:0 8px 30px rgba(0,0,0,.4);
     }
 
-    @media(max-width: 850px) {
+    @media(max-width:850px) {
       .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        right: 0;
-        background: #151515;
-        padding: 22px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-        border-bottom: 1px solid var(--line);
+        display:none;
+        position:absolute;
+        top:76px;
+        left:0;
+        right:0;
+        background:#151515;
+        padding:22px 5%;
+        flex-direction:column;
+        align-items:flex-start;
+        border-bottom:1px solid var(--line);
       }
-      .nav-links.open { display: flex; }
-      .menu-toggle { display: block; }
-      .nav-cta { display: none; }
-      .services-grid { grid-template-columns: repeat(2,1fr); }
-      .feature-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
-      .process-grid { grid-template-columns: repeat(2,1fr); }
-      .feature-image img { height: 350px; }
+      .nav-links.open { display:flex; }
+      .menu-toggle { display:block; }
+      .nav-cta { display:none; }
+      .services-grid { grid-template-columns:repeat(2,1fr); }
+      .feature-grid { grid-template-columns:1fr; gap:35px; }
+      .contact-grid { grid-template-columns:1fr; gap:30px; }
+      .process-grid { grid-template-columns:repeat(2,1fr); }
+      .feature-image img { height:350px; }
     }
-    @media(max-width: 560px) {
-      .topbar .container { justify-content: center; text-align: center; }
-      .topbar .container span:last-child { display: none; }
-      .hero { min-height: 590px; background-position: 58% center; }
-      .hero-content { padding: 80px 0; }
-      .hero h1 { font-size: 3.15rem; }
-      .section { padding: 70px 0; }
-      .services-grid { grid-template-columns: 1fr; }
-      .service-card img { height: 220px; }
-      .trust-grid { grid-template-columns: repeat(2,1fr); }
-      .trust-item:nth-child(2) { border-right: 0; }
-      .trust-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-      .process-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .process-card { padding: 17px; }
+
+    @media(max-width:560px) {
+      .topbar .container { justify-content:center; text-align:center; }
+      .topbar .container span:last-child { display:none; }
+      .hero { min-height:590px; background-position:58% center; }
+      .hero-content { padding:80px 0; }
+      .hero h1 { font-size:3.15rem; }
+      .section { padding:70px 0; }
+      .services-grid { grid-template-columns:1fr; }
+      .service-card img { height:220px; }
+      .trust-grid { grid-template-columns:repeat(2,1fr); }
+      .trust-item:nth-child(2) { border-right:0; }
+      .trust-item:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+      .process-grid { grid-template-columns:1fr 1fr; gap:10px; }
+      .process-card { padding:17px; }
       .gallery-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 180px 180px 180px;
+        grid-template-columns:1fr 1fr;
+        grid-template-rows:180px 180px 180px;
       }
-      .gallery-grid .tall { grid-row: span 1; }
-      .gallery-grid .wide { grid-column: span 2; }
-      .review-panel { padding: 25px 18px; }
-      .float-enquiry { right: 13px; bottom: 13px; }
+      .gallery-grid .tall { grid-row:span 1; }
+      .gallery-grid .wide { grid-column:span 2; }
+      .review-panel { padding:25px 18px; }
+      .float-enquiry { right:13px; bottom:13px; }
+      .enquiry-form { padding:21px; }
     }
   </style>
 </head>
 
 <body>
-  <!-- Change the business details in the Contact section before using this for a real client. -->
-
   <div class="topbar">
     <div class="container">
       <span>PREMIUM AUTOMOTIVE PROTECTION & CUSTOMISATION</span>
@@ -405,7 +509,7 @@
         <a href="#contact">Contact</a>
       </div>
 
-      <a class="nav-cta" href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">GET A QUOTE ↗</a>
+      <a class="nav-cta" href="#enquiry-form">GET A QUOTE ↓</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
     </nav>
   </header>
@@ -421,7 +525,7 @@
             automotive styling. Give your vehicle the care and finish it deserves.
           </p>
           <div class="hero-actions">
-            <a class="btn" href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">BOOK A CONSULTATION ↗</a>
+            <a class="btn" href="#enquiry-form">BOOK A CONSULTATION ↓</a>
             <a class="btn btn-outline" href="#services">EXPLORE SERVICES</a>
           </div>
           <div class="hero-note">PAINT PROTECTION · DETAILING · CUSTOMISATION</div>
@@ -452,7 +556,7 @@
             <div class="service-body">
               <h3>Paint Protection Film</h3>
               <p>Gloss and matte PPF, full-body coverage, partial panels, bonnet, bumper and headlight protection.</p>
-              <a class="service-link" href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">ENQUIRE ABOUT PPF ↗</a>
+              <a class="service-link service-enquire" data-service="Paint Protection Film (PPF)" href="#enquiry-form">ENQUIRE ABOUT PPF ↓</a>
             </div>
           </article>
 
@@ -461,7 +565,7 @@
             <div class="service-body">
               <h3>Window Tinting</h3>
               <p>Ceramic films, heat rejection, UV protection and enhanced driving comfort. Film options depend on vehicle and local regulations.</p>
-              <a class="service-link" href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">EXPLORE TINT OPTIONS ↗</a>
+              <a class="service-link service-enquire" data-service="Window Tinting" href="#enquiry-form">EXPLORE TINT OPTIONS ↓</a>
             </div>
           </article>
 
@@ -470,7 +574,7 @@
             <div class="service-body">
               <h3>Vinyl Wrapping</h3>
               <p>Full and partial colour changes, gloss, satin, matte and speciality vinyl finishes.</p>
-              <a class="service-link" href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">DISCUSS YOUR WRAP ↗</a>
+              <a class="service-link service-enquire" data-service="Vinyl Wrapping" href="#enquiry-form">DISCUSS YOUR WRAP ↓</a>
             </div>
           </article>
 
@@ -479,7 +583,7 @@
             <div class="service-body">
               <h3>Custom Livery & Graphics</h3>
               <p>Racing stripes, motorsport-inspired graphics, decals, sponsor designs and commercial vehicle branding.</p>
-              <a class="service-link" href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">CREATE YOUR DESIGN ↗</a>
+              <a class="service-link service-enquire" data-service="Custom Livery & Graphics" href="#enquiry-form">CREATE YOUR DESIGN ↓</a>
             </div>
           </article>
 
@@ -488,16 +592,16 @@
             <div class="service-body">
               <h3>Professional Detailing</h3>
               <p>Interior and exterior detailing, deep cleaning, leather care, wheel cleaning and engine bay detailing.</p>
-              <a class="service-link" href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">BOOK DETAILING ↗</a>
+              <a class="service-link service-enquire" data-service="Professional Detailing" href="#enquiry-form">BOOK DETAILING ↓</a>
             </div>
           </article>
 
           <article class="service-card">
-            <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=85" alt="Professional automotive paint protection and detailing">
+            <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=85" alt="Automotive paint protection and detailing">
             <div class="service-body">
               <h3>Ceramic Coating</h3>
               <p>Paint preparation and coating options designed to enhance gloss and make routine cleaning easier.</p>
-              <a class="service-link" href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">ASK ABOUT COATING ↗</a>
+              <a class="service-link service-enquire" data-service="Ceramic Coating" href="#enquiry-form">ASK ABOUT COATING ↓</a>
             </div>
           </article>
 
@@ -506,7 +610,7 @@
             <div class="service-body">
               <h3>Restoration & Correction</h3>
               <p>Paint correction, swirl and scratch treatment, headlight restoration and surface improvement.</p>
-              <a class="service-link" href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">RESTORE YOUR CAR ↗</a>
+              <a class="service-link service-enquire" data-service="Restoration & Correction" href="#enquiry-form">RESTORE YOUR CAR ↓</a>
             </div>
           </article>
 
@@ -515,7 +619,7 @@
             <div class="service-body">
               <h3>Accessories & Styling</h3>
               <p>Exterior styling, decals, lighting, dashcams, interior accessories and selected upgrades.</p>
-              <a class="service-link" href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">CUSTOMISE YOUR CAR ↗</a>
+              <a class="service-link service-enquire" data-service="Accessories & Styling" href="#enquiry-form">CUSTOMISE YOUR CAR ↓</a>
             </div>
           </article>
 
@@ -524,7 +628,7 @@
             <div class="service-body">
               <h3>Maintenance & Aftercare</h3>
               <p>Regular wash and care plans, coating maintenance, film care guidance and ongoing vehicle upkeep.</p>
-              <a class="service-link" href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">PLAN YOUR CAR CARE ↗</a>
+              <a class="service-link service-enquire" data-service="Maintenance & Aftercare" href="#enquiry-form">PLAN YOUR CAR CARE ↓</a>
             </div>
           </article>
         </div>
@@ -550,7 +654,7 @@
             <li>Clear service explanations before work begins</li>
             <li>Aftercare guidance for long-term maintenance</li>
           </ul>
-          <a class="btn" href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">TALK TO OUR TEAM ↗</a>
+          <a class="btn" href="#enquiry-form">TALK TO OUR TEAM ↓</a>
         </div>
       </div>
     </section>
@@ -647,39 +751,105 @@
           </details>
           <details>
             <summary>How do I request a quotation?</summary>
-            <p>Use the enquiry button and provide your vehicle model, year, preferred service and any useful photos or details.</p>
+            <p>Use the enquiry form below and provide your vehicle model, year, preferred service and any useful details.</p>
           </details>
         </div>
       </div>
     </section>
 
     <section class="section contact" id="contact">
-      <div class="container contact-grid">
-        <div>
+      <div class="container">
+        <div class="section-heading">
           <div class="eyebrow">Start your enquiry</div>
           <h2>Let's make your car <span class="gold">stand out.</span></h2>
-          <p>Tell us what you have in mind. Submit your vehicle details and preferred services through our enquiry form.</p>
-          <a class="btn" href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">SUBMIT AN ENQUIRY ↗</a>
+          <p>Tell us what you have in mind. Complete the form below and your enquiry will be sent to our enquiry system.</p>
         </div>
-        <div class="contact-box">
-          <h3>AutoCare Studio</h3>
-          <div class="contact-row">
-            <span>ENQUIRIES</span>
-            <strong>Use our online enquiry form</strong>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h3>AutoCare Studio</h3>
+            <div class="contact-row">
+              <span>ENQUIRIES</span>
+              <strong>Online website enquiry</strong>
+            </div>
+            <div class="contact-row">
+              <span>SERVICES</span>
+              <strong>Protection · Detailing · Styling</strong>
+            </div>
+            <div class="contact-row">
+              <span>LOCATION</span>
+              <strong>Business location to be added</strong>
+            </div>
+            <div class="contact-row">
+              <span>OPENING HOURS</span>
+              <strong>To be confirmed</strong>
+            </div>
+            <p style="font-size:.75rem;margin:18px 0 0;">Demo business details. Replace with actual business contact information before launch.</p>
           </div>
-          <div class="contact-row">
-            <span>SERVICES</span>
-            <strong>Protection · Detailing · Styling</strong>
+
+          <div class="enquiry-form" id="enquiry-form">
+            <h3>Request a quotation</h3>
+            <p class="form-intro">Complete your details and tell us what your vehicle needs.</p>
+
+            <form
+              id="websiteEnquiryForm"
+              action="https://script.google.com/macros/s/AKfycby4hKMrgXIe-_7iIYHl2Jw_QmjTPY7cR9xGRrYUTQb4QQevFPEv9xU8TYAyrDOFBaOq/exec"
+              method="POST"
+              target="leadFrame"
+              accept-charset="UTF-8">
+
+              <div class="form-group">
+                <label for="customerName">Full name <span class="required">*</span></label>
+                <input id="customerName" name="name" type="text" placeholder="Enter your full name" required maxlength="100">
+              </div>
+
+              <div class="form-group">
+                <label for="customerEmail">Email address</label>
+                <input id="customerEmail" name="email" type="email" placeholder="you@example.com" maxlength="150">
+              </div>
+
+              <div class="form-group">
+                <label for="customerPhone">Phone number <span class="required">*</span></label>
+                <input id="customerPhone" name="phone" type="tel" placeholder="e.g. 0123456789" required maxlength="30">
+              </div>
+
+              <div class="form-group">
+                <label for="customerService">Service required <span class="required">*</span></label>
+                <select id="customerService" name="service" required>
+                  <option value="">Choose a service</option>
+                  <option>Paint Protection Film (PPF)</option>
+                  <option>Window Tinting</option>
+                  <option>Vinyl Wrapping</option>
+                  <option>Custom Livery & Graphics</option>
+                  <option>Professional Detailing</option>
+                  <option>Ceramic Coating</option>
+                  <option>Restoration & Correction</option>
+                  <option>Accessories & Styling</option>
+                  <option>Maintenance & Aftercare</option>
+                  <option>Multiple Services</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="customerDetails">Additional details</label>
+                <textarea id="customerDetails" name="details" placeholder="Tell us your car model, year and what you need..."></textarea>
+              </div>
+
+              <button class="btn form-submit" id="submitButton" type="submit">SUBMIT ENQUIRY ↗</button>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+              <p class="privacy-note">Your details will be used to respond to your enquiry. Please check your contact information before submitting.</p>
+            </form>
+
+            <iframe
+              class="hidden-frame"
+              name="leadFrame"
+              id="leadFrame"
+              title="Enquiry submission response">
+            </iframe>
           </div>
-          <div class="contact-row">
-            <span>LOCATION</span>
-            <strong>Business location to be added</strong>
-          </div>
-          <div class="contact-row">
-            <span>OPENING HOURS</span>
-            <strong>To be confirmed</strong>
-          </div>
-          <p style="font-size:.75rem;margin:18px 0 0;">Demo business details. Replace with the actual business contact information before launch.</p>
         </div>
       </div>
     </section>
@@ -695,13 +865,13 @@
         <a href="#services">Services</a>
         <a href="#gallery">Gallery</a>
         <a href="#faq">FAQ</a>
-        <a href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">Enquire</a>
+        <a href="#enquiry-form">Enquire</a>
       </div>
       <div>© <span id="year"></span> AutoCare Studio. Demo website.</div>
     </div>
   </footer>
 
-  <a class="float-enquiry" href="https://forms.gle/dbnBCSLAyH8jdPLx7" target="_blank" rel="noopener">GET A QUOTE ↗</a>
+  <a class="float-enquiry" href="#enquiry-form">GET A QUOTE ↓</a>
 
   <script>
     const menuToggle = document.getElementById("menuToggle");
@@ -718,6 +888,46 @@
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Select the relevant service when a service card enquiry link is clicked.
+    document.querySelectorAll(".service-enquire").forEach(link => {
+      link.addEventListener("click", () => {
+        const selectedService = link.dataset.service;
+        document.getElementById("customerService").value = selectedService;
+      });
+    });
+
+    // Submit the form to Apps Script inside a hidden iframe.
+    // This keeps the customer on the AutoCare Studio website.
+    const enquiryForm = document.getElementById("websiteEnquiryForm");
+    const leadFrame = document.getElementById("leadFrame");
+    const submitButton = document.getElementById("submitButton");
+    const formStatus = document.getElementById("formStatus");
+
+    let waitingForResponse = false;
+
+    enquiryForm.addEventListener("submit", () => {
+      waitingForResponse = true;
+      submitButton.disabled = true;
+      submitButton.textContent = "SENDING ENQUIRY...";
+
+      formStatus.className = "form-status visible";
+      formStatus.textContent = "Sending your enquiry. Please wait...";
+    });
+
+    leadFrame.addEventListener("load", () => {
+      if (!waitingForResponse) return;
+
+      waitingForResponse = false;
+      submitButton.disabled = false;
+      submitButton.textContent = "SUBMIT ENQUIRY ↗";
+
+      formStatus.className = "form-status visible success";
+      formStatus.textContent =
+        "Your enquiry has been sent from this website. Thank you! Please allow us time to follow up.";
+
+      enquiryForm.reset();
+    });
   </script>
 </body>
 </html>
